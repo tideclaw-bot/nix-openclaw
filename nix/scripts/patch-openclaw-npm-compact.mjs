@@ -36,6 +36,14 @@ export const compactLayouts = {
     reload: ["control-ui-plugin-assets-DiHhjTWJ.mjs", "47f9d8f9d57ef713bf4ad577e2d6b812231e81b633957463ca6b5e4e756f3ff0"],
   },
 };
+compactLayouts["2026.12.7"] = {
+  ...compactLayouts["2026.12.6"],
+  ownership: ["discovery-By7AoQld.mjs", "f9eb817a431684712e375d2f2999dd2482e0611d07b3df6a55735339b96f0089"],
+  install: ["missing-configured-plugin-install-DBeL6cBw.mjs", "207e49eec4cbdbcd86637b95362f31acb74278a6def2f78d0a146725f38aac67"],
+  oauth: ["mcp-oauth-DkZY07TV.mjs", "9bff43551875640cb1c2c0423e4a5158ce16044df45be5dbb77e555a0424bb4c"],
+  oauthStore: ["mcp-oauth-store-DCoc74FR.mjs", "1f669fc954b2fb43f8e5db872b7fc83383894a5e66feb75d3fc6a3567384850c"],
+  reload: ["control-ui-plugin-assets-4Nr3lyqc.mjs", "674ab5164ac1f657375694560643787d9a949ffdd60501426c469e8bfda93faf"],
+};
 
 export function usesCompactNpmContract(modules) {
   return [...modules].some(([name, source]) => name.startsWith("hardlink-policy-") &&
