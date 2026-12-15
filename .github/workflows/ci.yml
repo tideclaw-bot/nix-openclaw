@@ -24,17 +24,18 @@ jobs:
     name: Flake input provenance
     # Policy proof only: flake.lock must not pull unreviewed GitHub owners into
     # the build graph. This job intentionally builds no packages.
-    if: >-
-      ${{
-        github.repository == 'openclaw/nix-openclaw' &&
-        (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
-        contains(fromJSON('["Asleep123","asleep123","badlogic","bjesuiter","christianklotz","cpojer","Evizero","evizero","gumadeiras","joshp123","mbelinky","mukhtharcm","obviyus","onutc","pasogott","sebslight","sergiopesch","shakkernerd","steipete","Takhoffman","takhoffman","thewilloftheshadow","tyler6204","vignesh07","vincentkoc","github-actions[bot]"]'), github.actor)
-      }}
+    if: ${{ github.repository == 'openclaw/nix-openclaw' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            /flake.lock
+            /scripts/check-flake-lock-owners.sh
+            /scripts/allowed-flake-lock-owners.txt
+          sparse-checkout-cone-mode: false
 
       - name: Verify flake.lock owners
         run: scripts/check-flake-lock-owners.sh
@@ -113,7 +114,7 @@ jobs:
         run: |
           maintainers/scripts/ci-nix-build.sh macos-supported-surface \
             --accept-flake-config \
-            --option max-jobs 2 \
+            --option max-jobs 4 \
             .#checks.aarch64-darwin.package-artifacts \
             .#checks.aarch64-darwin.module-render \
             .#checks.aarch64-darwin.runtime-smoke \
@@ -128,7 +129,7 @@ jobs:
         run: |
           nix build \
             --accept-flake-config \
-            --option max-jobs 2 \
+            --option max-jobs 4 \
             --out-link result-platform-activation \
             .#checks.aarch64-darwin.platform-activation
           OPENCLAW_HM_ACTIVATION_PACKAGE="$PWD/result-platform-activation" scripts/hm-activation-macos.sh

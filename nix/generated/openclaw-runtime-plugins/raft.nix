@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.8";
   expectedIntegrity = "";
   packageName = "@openclaw/raft";
-  version = "2026.12.3";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/raft/-/raft-2026.12.3.tgz";
-  npmIntegrity = "sha512-UnAGooNp+aKZ9aGzwJbjHElTJ4zOiDyIXC3/uv4mPHw8UPv8DL/Oye0vcoBAHq2e6KRxDEzTEvmIncxza24+cQ==";
-  npmShasum = "16567d66ed16d88d498d4ebd60326d0e2c129acf";
-  nixHash = "sha256-ZUOra8u6b4hI29vPIeFv0Eq6BbTjPWXVioKBxWGO03c=";
+  version = "2026.12.9";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/raft/-/raft-2026.12.9.tgz";
+  npmIntegrity = "sha512-FxVppd85oQ9OPZLcjXvgZg/7AhzIYRLbPzXEcDfjQFvCoFC8wMdbMEhssK54UqoXV7JPj3XEpQWAbLuSpEI2AA==";
+  npmShasum = "7d2c4e5cf7eb0bc7fe7c53470639303caebb3f4c";
+  nixHash = "sha256-JujFY6BNFQNovnBmg3u/KkuGgG9cS5pzhKYQ/aVUJuk=";
   dependencyMode = "bundled";
   manifestId = "raft";
-  openclawCompat = ">=2026.12.3";
-  peerOpenClaw = ">=2026.12.3";
+  openclawCompat = ">=2026.12.9";
+  peerOpenClaw = ">=2026.12.9";
   runtimeExtensions = [
     "./dist/index.js"
   ];

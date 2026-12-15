@@ -2,9 +2,9 @@
 
 These are unmodified UTF-8 chunks from the public npm tarballs
 `https://registry.npmjs.org/openclaw/-/openclaw-<version>.tgz` (`package/dist/`)
-for 2026.12.2, 2026.12.3 and 2026.12.6. `shared.json` contains the policy, paths,
+for 2026.12.2, 2026.12.3, 2026.12.6, 2026.12.8, 2026.12.9, 2026.12.11 and 2026.12.12. `shared.json` contains the policy, paths,
 cache, Control UI asset, and Git installer chunks shared by 2026.12.2 and
-2026.12.3; 2026.12.6 reuses only its paths and Git installer chunks. Each version
+2026.12.3; 2026.12.6 and 2026.12.8 reuse only its paths and Git installer chunks. Each version
 file contains its remaining audited chunks. Full sources exercise the production
 SHA-256 gate before any patch.
 
@@ -25,7 +25,33 @@ candidate loops. OAuth moved `isStoredMcpOAuthAccessTokenUsable` into
 also use it, so the read-only issuer guard is applied there. The Control UI
 asset chunks add navigation icons only.
 
+In 2026.12.8 the discovery permission function, install candidate loops and OAuth
+guard sites remain compatible with the existing transformations. The policy,
+cache, paths, Control UI reader and Git installer chunks are byte-identical to
+2026.12.6. The install, OAuth and Control UI reload entry facades re-export their
+shared implementations; the audited layout selects those implementation chunks,
+not the facades. The OAuth store remains a separate audited guard target.
+
+In 2026.12.9 the ownership and OAuth guard functions are unchanged. The second
+install-candidate loop uses renamed local bindings. All eleven audited chunks now
+have independent fingerprints in the version fixture. The Git installer no
+longer resolves native Git candidates with `realpath`; it still checks their
+native executable magic. Its portable body adds two `date` calls and a `timeout` lookup for a bounded blame probe. Bind those
+commands through header variables: the host header uses Nix coreutils, and the
+container header restores system tools without copying host paths.
+
 The separately sealed `managed-handoff-runtime.mjs` and
 `package-update-activation-recovery.mjs` also changed upstream. Neither is an
 importable owner or patch target. Tests use synthetic sealed-worker content to
 prove it stays untouched even when it contains the same function markers.
+
+In 2026.12.11 the discovery, install, OAuth, OAuth store, gateway Control UI
+asset reader, and Control UI reload chunks have new fingerprints. The other
+five audited chunks are byte-identical to 2026.12.9. The Control UI reload
+facade is not the implementation; the audited owner imports the plugin asset
+reader. The existing ownership, candidate-loop, and issuer transforms apply
+without changes.
+
+In 2026.12.12 the paths, plugin Control UI reader, and Git installer chunks
+remain byte-identical to 2026.12.11. The other eight audited fingerprints are
+new. The existing patch sites and issuer checks still apply unchanged.

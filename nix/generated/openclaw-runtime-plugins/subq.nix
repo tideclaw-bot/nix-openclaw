@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.10.3";
   expectedIntegrity = "";
   packageName = "@openclaw/subq";
-  version = "2026.12.3";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/subq/-/subq-2026.12.3.tgz";
-  npmIntegrity = "sha512-TPsyZfLKAZT7LLr4UtzzyyxYPyQIGkI+zq/WPAKRpA8QwQ+1w0rDirFeFhhxGYEITSTKDbEOrI/ZBPpvzQQjTQ==";
-  npmShasum = "6cbdcb749d206a4c0591d23002bdb88c87a51c3b";
-  nixHash = "sha256-4zAij0Q+MAFb2LVsIv1/DvEdjNMUpXH95IWVNnRPNFM=";
+  version = "2026.12.9";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/subq/-/subq-2026.12.9.tgz";
+  npmIntegrity = "sha512-H4eQ+KLF3MPa4pPrAbs0GjbzL7A+neZiZ/7qXwzC9cj2Yu8lYG/5A1ul0JLlzIGJzgTp/XKcE0uelK+09qs9pQ==";
+  npmShasum = "c7931866e3b688084d79b0a57b191c2919ee4a39";
+  nixHash = "sha256-RK0sZRjivZt6MREp7r4AxAgRXUwfVK2903B6OpaQsf0=";
   dependencyMode = "none";
   manifestId = "subq";
-  openclawCompat = ">=2026.12.3";
-  peerOpenClaw = ">=2026.12.3";
+  openclawCompat = ">=2026.12.9";
+  peerOpenClaw = ">=2026.12.9";
   runtimeExtensions = [
     "./dist/index.js"
   ];

@@ -141,7 +141,7 @@ in
     servicePath = mkOption {
       type = types.listOf types.package;
       default = [ ];
-      description = "Extra packages added to systemd service PATH.";
+      description = "Extra packages added to the systemd service PATH only. Non-interactive commands that do not initialize the NixOS shell environment retain this PATH, while shells that initialize /etc/profile -> /etc/set-environment with __NIXOS_SET_ENVIRONMENT_DONE unset (such as a Bash login shell, including Codex native exec_command) rebuild PATH from user and system profiles; add tools those shells need to users.users.<user>.packages.";
     };
 
     restart = mkOption {
@@ -201,10 +201,6 @@ in
       environment = {
         OPENCLAW_CONFIG_PATH = cfg.configPath;
         OPENCLAW_STATE_DIR = cfg.stateDir;
-
-        # Backward-compatible env names.
-        CLAWDBOT_CONFIG_PATH = cfg.configPath;
-        CLAWDBOT_STATE_DIR = cfg.stateDir;
       }
       // cfg.environment;
 
@@ -220,6 +216,10 @@ in
         Restart = cfg.restart;
         RestartSec = cfg.restartSec;
 
+        # OpenClaw runs agent exec commands in their own cgroups (systemd 254+).
+        Delegate = lib.mkDefault true;
+        DelegateSubgroup = lib.mkDefault "gateway";
+
         StandardOutput = "append:${cfg.logPath}";
         StandardError = "append:${cfg.logPath}";
       };
@@ -227,6 +227,8 @@ in
       path = [
         pkgs.bash
         pkgs.coreutils
+        # OpenClaw's Git maintenance and Git shim scripts call awk.
+        pkgs.gawk
       ]
       ++ lib.optional (qmdEnabled && qmdPackage != null) qmdPackage
       ++ cfg.servicePath;

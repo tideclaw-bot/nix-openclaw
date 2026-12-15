@@ -421,6 +421,8 @@ reason to diverge.
 
 ### Linux (headless + systemd user service)
 
+The managed gateway delegates its cgroup for agent exec isolation. This requires systemd 254 or newer and cgroup v2 with the `cpu`, `io`, and `memory` controllers. For Home Manager services, the host must also delegate these controllers to the user manager (`user@.service`); enabling delegation on the gateway alone cannot supply a controller that the host withholds. Inspect the host with `systemctl show "user@$(id -u).service" -p Delegate -p DelegateControllers` and check the configured gateway `logPath` file for `Agent exec IO isolation active`. If a controller is missing, configure delegation on the host first. Older systemd versions retain OpenClaw's shared sampled protection.
+
 1. Install Nix with flakes enabled.
 2. Create a local config:
    ```bash
@@ -1015,7 +1017,7 @@ Plugins are keyed by their declared `name`. If two plugins declare the same name
 
 ### MCP OAuth credentials after upgrading
 
-The stable npm gateway packages the patched MCP client selected by its upstream release (MCP SDK 1.32.0 on the current pin), including the fix for
+The stable npm gateway packages the patched MCP client selected by its upstream release (MCP SDK 1.32.2 on the current pin), including the fix for
 [CVE-2026-111769](https://github.com/advisories/GHSA-6prh-2h8m-c8cw), which prevents
 cross-origin redirects from forwarding custom headers and OAuth request bodies.
 Configure the final URL for HTTP MCP servers and authorization servers that
@@ -1223,6 +1225,30 @@ remains separate from backend support.
 **Default first-party tools** come from `nix-openclaw-tools`: gogcli (`gog`), goplaces, summarize, camsnap, sonoscli.
 
 **Optional bundled plugins** add their own packages when enabled: discrawl, wacrawl, peekaboo, poltergeist, sag, imsg.
+
+### NixOS gateway `servicePath` and login shells
+
+In the NixOS module (`services.openclaw-gateway`), `servicePath` adds packages only to `systemd.services.<unitName>.path`. Non-interactive commands spawned by the gateway retain that `PATH` when they do not initialize the NixOS shell environment, and the gateway user's account profile stays operator-managed.
+
+On NixOS, a shell that initializes `/etc/profile` -> `/etc/set-environment` with `__NIXOS_SET_ENVIRONMENT_DONE` unset (such as a Bash login shell, or an interactive Bash shell sourcing `/etc/profile` via `/etc/bashrc`) rebuilds `PATH` from the user and system profiles (`/etc/profiles/per-user/$USER/bin`, `/run/current-system/sw/bin`, etc.) and drops systemd unit `PATH` entries. When a child process starts such a shell (for example, Codex's native `exec_command`, where `allow_login_shell` defaults to `true`), tools configured only in `servicePath` are not found.
+
+Add tools that those shells also need to `users.users.<user>.packages` (works whether `createUser` is `true` or `false`):
+
+```nix
+{ pkgs, ... }:
+let
+  gatewayTools = [ pkgs.gh ];
+in
+{
+  services.openclaw-gateway = {
+    enable = true;
+    servicePath = gatewayTools;
+  };
+
+  # Make the same tools available in NixOS login shells for the gateway user.
+  users.users.openclaw.packages = gatewayTools;
+}
+```
 
 ---
 

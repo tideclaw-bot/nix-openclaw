@@ -200,10 +200,15 @@ for (const variant of ["js", "mjs", "mjs-optimized-realpath", "mjs-cached-native
     "cache-call": ["policy", "?? path.resolve(rootDir)", '?? "/nix/store"'],
     "cache-body": ["dependency", ext === "js" ? "return resolved;" : "return facts[key];", 'return "/nix/store";'],
     "env-contract": ["environment", '=== "1"', '!== "0"'],
-
+    "late-loop": ["install", "HealthIssues", "UnrecognizedHealth"],
+    "mixed-patched": ["install", "\tfor (const candidate", "\tif (true) for (const candidate"],
+    ...(contextLoops ? {
+      "wrong-context": ["install", "installContext.collectInstallCandidates(nextRecords", "context.collectInstallCandidates(nextRecords"],
+      "wrong-records": ["install", "context.collectInstallCandidates(records", "context.collectInstallCandidates(nextRecords"],
+    } : {}),
   };
-  const missing = ["policy", "discovery"].flatMap((role) => [`missing-${role}`, `duplicate-${role}`]);
-  const ownerFaults = [...missing, ...Object.keys(mutations)];
+  const missing = ["policy", "discovery", "install"].flatMap((role) => [`missing-${role}`, `duplicate-${role}`]);
+  const ownerFaults = [...missing, ...Object.keys(mutations), "co-located"];
   for (const fault of [...ownerFaults, "nested-only", "symlink-only", "directory-only"]) {
     test(`${variant}: rejects ${fault} before any write`, (t) => {
       const f = fixtureFor(t);
